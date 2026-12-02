@@ -1,9 +1,10 @@
-import { Form, Head, router } from '@inertiajs/react';
+import { Form, Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
 
 interface Todo {
   id: number;
   title: string;
+  notes: string | null;
   completed: boolean;
 }
 
@@ -176,7 +177,7 @@ export default function Index({ todos }: Props) {
 
               {totalCount > 0 && (
                 <span className="hidden text-xs text-ink-muted sm:inline">
-                  Double-click to edit
+                  Click a task to open notes
                 </span>
               )}
             </div>
@@ -258,16 +259,21 @@ export default function Index({ todos }: Props) {
                         className="grow rounded-lg border border-accent/60 bg-surface px-2.5 py-1 text-sm text-ink ring-4 ring-accent/10 focus:outline-none"
                       />
                     ) : (
-                      <span
-                        onDoubleClick={() => startEditing(todo)}
-                        className={`grow text-sm leading-relaxed transition sm:text-[15px] ${
+                      <Link
+                        href={`/todos/${todo.id}`}
+                        className={`flex grow items-center gap-2 text-sm leading-relaxed transition hover:text-accent sm:text-[15px] ${
                           todo.completed
                             ? 'text-ink-muted line-through decoration-ink-muted/60'
                             : 'text-ink'
                         }`}
                       >
-                        {todo.title}
-                      </span>
+                        <span className="truncate">{todo.title}</span>
+                        {todo.notes?.trim() && (
+                          <span className="inline-flex shrink-0 items-center rounded-md bg-surface-muted px-1.5 py-0.5 text-[11px] font-medium text-ink-muted no-underline">
+                            Notes
+                          </span>
+                        )}
+                      </Link>
                     )}
 
                     <div className="flex shrink-0 items-center gap-1 opacity-100 transition sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">

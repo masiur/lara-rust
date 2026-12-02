@@ -5,6 +5,7 @@ use laravel::time::Timestamp;
 pub struct Todo {
     pub id: i64,
     pub title: String,
+    pub notes: Option<String>,
     #[default]
     pub completed: bool,
     pub created_at: Timestamp,

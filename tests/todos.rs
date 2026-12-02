@@ -60,6 +60,29 @@ async fn a_todo_can_be_toggled_and_renamed(app: Application) {
 }
 
 #[laravel::test]
+async fn a_todo_detail_page_renders_and_saves_markdown_notes(app: Application) {
+    let todo = Todo::factory().create().await.unwrap();
+
+    let response = app.get(format!("/todos/{}", todo.id)).await;
+    response.assert_ok();
+    response
+        .assert_inertia()
+        .component("Todos/Show")
+        .has("todo");
+
+    app.patch(format!("/todos/{}", todo.id))
+        .json(&serde_json::json!({ "notes": "# Plan\n\n- [x] Ship Markdown page" }))
+        .await
+        .assert_redirect();
+
+    let updated = Todo::find(todo.id).await.unwrap().unwrap();
+    assert_eq!(
+        updated.notes.as_deref(),
+        Some("# Plan\n\n- [x] Ship Markdown page")
+    );
+}
+
+#[laravel::test]
 async fn a_todo_can_be_deleted(app: Application) {
     let todo = Todo::factory().create().await.unwrap();
 
