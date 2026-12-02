@@ -11,4 +11,48 @@
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+    --color-canvas: var(--canvas);
+    --color-surface: var(--surface);
+    --color-surface-muted: var(--surface-muted);
+    --color-ink: var(--ink);
+    --color-ink-muted: var(--ink-muted);
+    --color-line: var(--line);
+    --color-accent: var(--accent);
+    --color-accent-hover: var(--accent-hover);
+    --color-success: var(--success);
+
+    --shadow-card: 0 1px 2px rgb(24 22 20 / 0.04), 0 8px 24px -8px rgb(24 22 20 / 0.08);
+    --shadow-input: 0 1px 2px rgb(24 22 20 / 0.05);
+}
+
+:root {
+    --canvas: #f7f5f0;
+    --surface: #ffffff;
+    --surface-muted: #f1ede6;
+    --ink: #191715;
+    --ink-muted: #706a61;
+    --line: #e5dfd5;
+    --accent: #d94e34;
+    --accent-hover: #c13f27;
+    --success: #2f7d57;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --canvas: #11100f;
+        --surface: #1a1816;
+        --surface-muted: #24211e;
+        --ink: #f4f1ec;
+        --ink-muted: #9a9389;
+        --line: #2d2925;
+        --accent: #ec6348;
+        --accent-hover: #f3765d;
+        --success: #4ea87b;
+    }
+}
+
+body {
+    background-color: var(--canvas);
+    color: var(--ink);
 }
